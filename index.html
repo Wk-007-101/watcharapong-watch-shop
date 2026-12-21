@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watcharapong นาฬิกาหรู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+Thai:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ann" id="ann"></div>
+<header>
+  <div class="wrap hd">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="ib menu" id="menu" aria-label="เมนู" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav">
+        <a href="#" data-sc="cols">คอลเลกชัน</a>
+        <a href="#" data-sc="watches">นาฬิกาทั้งหมด</a>
+        <a href="#" data-sc="services">บริการ</a>
+        <a href="#" data-sc="boutique">นัดชมที่บูทีค</a>
+        <a href="#" data-go="account" class="mo">บัญชีของฉัน</a>
+        <a href="#" data-go="admin" class="mo" id="nav-adm" hidden>หลังบ้านแอดมิน</a>
+      </nav>
+    </div>
+    <a class="logo" href="#" id="home"><b id="lg-name">Watcharapong</b><small id="lg-sub"></small></a>
+    <div class="icons">
+      <button class="adm hide-m" data-go="admin" id="hd-adm" hidden>หลังบ้าน</button>
+      <span class="who" id="who"></span>
+      <button class="ib hide-m" id="sbtn" aria-label="ค้นหานาฬิกา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <button class="ib hide-m" data-go="wish" aria-label="นาฬิกาที่ชื่นชอบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="dot" id="wdot" hidden>0</span></button>
+      <button class="ib" data-go="account" aria-label="บัญชีของฉัน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></button>
+      <button class="ib" data-go="cart" aria-label="ตะกร้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="dot" id="cdot" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="v-home">
+<section class="hero">
+  <img id="hero-img" src="img/h6.webp" alt="" fetchpriority="high">
+  <div class="wrap">
+    <div class="k" id="hero-k"></div>
+    <h1 id="hero-t"></h1>
+    <p id="hero-p"></p>
+    <div class="cta"><button class="btn w" data-sc="watches">เลือกชมนาฬิกา</button><button class="btn wo" data-sc="boutique">นัดชมที่บูทีค</button></div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+<section class="sec" id="cols">
+  <div class="wrap">
+    <div class="sh"><div><h2>คอลเลกชัน</h2><p>ตระกูลนาฬิกาของเรา ตั้งแต่เรือนแต่งกายเรียบบางไปจนถึงกลไกโครงโปร่งงานฝีมือ</p></div></div>
+    <div class="cols" id="colgrid"></div>
+  </div>
+</section>
+<section class="sec feat" id="featsec"><div class="wrap fg" id="feat"></div></section>
+<section class="sec" id="watches">
+  <div class="wrap">
+    <div class="sh"><div><h2>นาฬิกาทั้งหมด</h2><p>ราคารวมภาษีมูลค่าเพิ่มแล้ว ทุกเรือนมาพร้อมกล่อง ใบรับรอง และบัตรรับประกันสากล</p></div></div>
+    <div class="fbar"><div class="chips" id="cchips"></div></div>
+    <div class="f2">
+      <input id="q" type="search" placeholder="ค้นหาชื่อรุ่น หรือหมายเลขอ้างอิง เช่น KM-4401" aria-label="ค้นหานาฬิกา">
+      <select id="fmat" aria-label="วัสดุตัวเรือน"></select>
+      <select id="fsz" aria-label="ขนาดตัวเรือน"><option value="">ทุกขนาด</option><option value="s">ไม่เกิน 36 มม.</option><option value="m">37–40 มม.</option><option value="l">41 มม. ขึ้นไป</option></select>
+      <select id="fsort" aria-label="เรียงลำดับ"><option value="rec">แนะนำ</option><option value="new">มาใหม่</option><option value="asc">ราคา: ต่ำไปสูง</option><option value="desc">ราคา: สูงไปต่ำ</option></select>
+      <span class="n" id="cnt"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+<section class="ed">
+  <div class="ph"><img id="ed-img" src="img/h3.webp" alt="" loading="lazy"></div>
+  <div class="tx">
+    <div id="ed-k" style="color:#b9c6ec;font-size:14px;margin-bottom:12px"></div>
+    <h2 id="ed-t"></h2>
+    <p id="ed-p"></p>
+    <div class="cta"><button class="btn w" id="ed-btn"></button></div>
+  </div>
+</section>
+<section class="sec" id="services">
+  <div class="wrap sv">
+    <div class="ph"><img id="sv-img" src="img/h5.webp" alt="" loading="lazy"></div>
+    <div>
+      <div class="sh" style="margin-bottom:18px"><div><h2 id="sv-t"></h2><p id="sv-p"></p></div></div>
+      <div class="svl" id="svl"></div>
+    </div>
+  </div>
+</section>
+<section class="bq" id="boutique">
+  <img id="bq-img" src="img/h4.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div>
+      <h2>นัดชมนาฬิกาที่บูทีค</h2>
+      <div class="info" id="bq-info"></div>
+    </div>
+    <form class="form" id="apform" novalidate>
+      <h3>จองเวลานัดหมาย</h3>
+      <div class="fl">
+        <label>ชื่อ-นามสกุล<input id="ap-name" autocomplete="name"></label>
+        <label>เบอร์โทรศัพท์<input id="ap-phone" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+        <label>วันที่<input id="ap-date" type="date"></label>
+        <label>เวลา<select id="ap-time"></select></label>
+        <label class="w">รุ่นที่สนใจ<select id="ap-model"></select></label>
+        <label class="w">ข้อความเพิ่มเติม<textarea id="ap-note" rows="2" placeholder="เช่น ขนาดข้อมือ หรืองบประมาณ"></textarea></label>
+      </div>
+      <div class="err" id="ap-err"></div>
+      <button class="btn w" style="width:100%">ยืนยันนัดหมาย</button>
+      <div class="appts" id="appts"></div>
+    </form>
+  </div>
+</section>
+</main>
+<section id="v-cart" class="view" hidden><div class="wrap">
+  <div class="vh"><button class="back" data-go="home" aria-label="กลับ">‹</button><h1>ตะกร้าของคุณ</h1></div>
+  <div id="cartbody"></div>
+</div></section>
+<section id="v-checkout" class="view ck" hidden><div class="wrap">
+  <div class="vh"><button class="back" data-go="cart" aria-label="กลับไปตะกร้า">‹</button><h1>ชำระเงิน</h1></div>
+  <div class="cl">
+    <div>
+      <div class="box">
+        <h2>1. ข้อมูลผู้ซื้อและที่อยู่จัดส่ง</h2>
+        <div class="fk">
+          <label>ชื่อ-นามสกุล<input id="k-name" autocomplete="name"></label>
+          <label>เบอร์โทรศัพท์<input id="k-phone" inputmode="tel" autocomplete="tel"></label>
+          <label class="w">อีเมล<input id="k-mail" type="email" autocomplete="email"></label>
+          <label class="w">ที่อยู่<input id="k-line" autocomplete="street-address"></label>
+          <label>จังหวัด<select id="k-prov"></select></label>
+          <label>รหัสไปรษณีย์<input id="k-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+          <label class="w cb"><input type="checkbox" id="k-save" checked>บันทึกที่อยู่นี้ไว้ในบัญชีของฉัน</label>
+        </div>
+        <div class="errk" id="k-err"></div>
+      </div>
+      <div class="box">
+        <h2>2. การรับสินค้า</h2>
+        <label class="op"><input type="radio" name="dl" value="ship"><span><b>จัดส่งพร้อมประกันเต็มมูลค่า</b><small>1–3 วันทำการ ผู้รับต้องแสดงบัตรประชาชนตอนรับ</small></span><span class="v">ฟรี</span></label>
+        <label class="op"><input type="radio" name="dl" value="pick"><span><b>รับที่บูทีค</b><small>พร้อมปรับขนาดสายให้พอดีข้อมือ ภายใน 1 วันทำการ</small></span><span class="v">ฟรี</span></label>
+        <label class="op" style="margin-top:6px"><input type="checkbox" id="gift"><span><b>ห่อของขวัญ</b><small>กล่องไม้ ริบบิ้น และการ์ดเขียนด้วยลายมือ</small></span><span class="v">ฟรี</span></label>
+      </div>
+      <div class="box">
+        <h2>3. วิธีชำระเงิน</h2>
+        <label class="op"><input type="radio" name="pay" value="bank"><span><b>โอนผ่านธนาคาร (จำลอง)</b><small>ยืนยันยอดภายใน 30 นาทีในเวลาทำการ</small></span></label>
+        <label class="op"><input type="radio" name="pay" value="inst"><span><b id="inst-b">ผ่อน 0% (จำลอง)</b><small id="instline"></small></span></label>
+        <label class="op"><input type="radio" name="pay" value="store"><span><b>ชำระที่บูทีค</b><small>เก็บเรือนไว้ให้ 3 วัน ใช้ได้เมื่อเลือกรับที่บูทีค</small></span></label>
+      </div>
+    </div>
+    <aside class="box" style="position:sticky;top:96px">
+      <h2>สรุปคำสั่งซื้อ</h2>
+      <div id="k-items"></div>
+      <div id="k-sum"></div>
+      <button class="btn" id="place" style="width:100%;margin-top:16px">ยืนยันคำสั่งซื้อ</button>
+      <p class="sm">ระบบจำลอง ไม่มีการตัดเงินจริง</p>
+    </aside>
+  </div>
+</div></section>
+<section id="v-done" class="view" hidden><div class="wrap"><div class="done" id="donebody"></div></div></section>
+
+<section id="v-wish" class="view" hidden><div class="wrap">
+  <div class="vh"><button class="back" data-go="home" aria-label="กลับ">‹</button><h1>นาฬิกาที่ชื่นชอบ</h1></div>
+  <div class="grid" id="wgrid"></div>
+</div></section>
+<section id="v-login" class="view" hidden><div class="wrap">
+  <div class="auth">
+    <div class="ph"><img src="img/w9.webp" alt="" loading="lazy"></div>
+    <div class="pn">
+      <h1 style="font-size:40px;margin-bottom:6px" id="au-h">ยินดีต้อนรับ</h1>
+      <p class="sm" style="margin:0 0 18px" id="au-msg">เข้าสู่ระบบเพื่อสั่งซื้อ ติดตามคำสั่งซื้อ และจัดการนัดหมาย</p>
+      <div class="tabs" role="tablist"><button data-au="in" class="on" role="tab">เข้าสู่ระบบ</button><button data-au="up" role="tab">สมัครสมาชิก</button></div>
+      <form id="f-in" class="fk" novalidate style="grid-template-columns:1fr">
+        <label>อีเมล<input id="in-mail" type="email" autocomplete="username"></label>
+        <label>รหัสผ่าน<input id="in-pw" type="password" autocomplete="current-password"></label>
+        <div class="errk" id="in-err"></div>
+        <button class="btn">เข้าสู่ระบบ</button>
+      </form>
+      <form id="f-up" class="fk" novalidate hidden style="grid-template-columns:1fr">
+        <label>ชื่อ-นามสกุล<input id="up-name" autocomplete="name"></label>
+        <label>อีเมล<input id="up-mail" type="email" autocomplete="email"></label>
+        <label>เบอร์โทรศัพท์<input id="up-phone" inputmode="tel" autocomplete="tel"></label>
+        <label>รหัสผ่าน (อย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข)<input id="up-pw" type="password" autocomplete="new-password"></label>
+        <label>ยืนยันรหัสผ่าน<input id="up-pw2" type="password" autocomplete="new-password"></label>
+        <div class="errk" id="up-err"></div>
+        <button class="btn">สมัครสมาชิก</button>
+      </form>
+      <div class="demo">
+        <b>บัญชีทดลอง (ระบบจำลอง)</b>
+        <div class="r"><span>แอดมิน: <code>admin@watcharapong.demo</code> / <code>Admin1234</code></span><button class="btn o s" data-demo="admin">กรอกให้</button></div>
+        <div class="r"><span>ลูกค้า: <code>somchai@example.com</code> / <code>Demo1234</code></span><button class="btn o s" data-demo="cust">กรอกให้</button></div>
+        <p class="sm" style="margin:8px 0 0">ข้อมูลบัญชีเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น อย่าใช้รหัสผ่านจริงของคุณ</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+<section id="v-account" class="view" hidden><div class="wrap">
+  <div class="vh"><button class="back" data-go="home" aria-label="กลับ">‹</button><h1>บัญชีของฉัน</h1></div>
+  <div class="acc">
+    <aside class="side" id="acc-side"></aside>
+    <div id="acc-main"></div>
+  </div>
+</div></section>
+
+<section id="v-admin" class="view" hidden><div class="wrap">
+  <div class="vh"><button class="back" data-go="home" aria-label="กลับหน้าร้าน">‹</button><h1>หลังบ้านแอดมิน</h1><span class="sm" style="margin-left:auto">ข้อมูลทั้งหมดเก็บในเบราว์เซอร์เครื่องนี้ (ระบบจำลอง)</span></div>
+  <div class="adw">
+    <nav class="adn" id="adn" aria-label="เมนูหลังบ้าน"></nav>
+    <div id="adm"></div>
+  </div>
+</div></section>
+<div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-label="รายละเอียดนาฬิกา">
+  <div class="pdt"><span class="sf" style="font-size:20px;letter-spacing:.1em" id="pd-brand">Watcharapong</span><button class="back" id="pdx" aria-label="ปิด">✕</button></div>
+  <div class="pdg" id="pdg"></div>
+</div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><div id="dlgb"></div></div>
+<footer>
+  <div class="wrap">
+    <div class="fc">
+      <div><span class="sf" style="font-size:28px;color:#fff;letter-spacing:.04em" id="ft-name">Watcharapong</span><p style="margin-top:10px;max-width:34ch" id="ft-about"></p></div>
+      <div><b>คอลเลกชัน</b><div id="fcol"></div></div>
+      <div><b>บริการลูกค้า</b><p><button data-sc="services">การรับประกัน</button></p><p><button data-go="account">ติดตามคำสั่งซื้อ</button></p><p><button data-sc="boutique">นัดชมที่บูทีค</button></p><p><button data-go="admin">สำหรับแอดมิน</button></p></div>
+      <div><b>การชำระเงิน</b><p>โอนผ่านธนาคาร</p><p id="ft-inst">ผ่อน 0%</p><p>ชำระที่บูทีค</p></div>
+    </div>
+    <div class="fb">© 2026 <span id="ft-name2">Watcharapong</span> · เว็บไซต์จำลองเพื่อการเรียนรู้ แบรนด์ รุ่น ราคา ที่อยู่ และบัญชีผู้ใช้ทั้งหมดเป็นข้อมูลสมมติ ระบบล็อกอินเป็นแบบจำลอง เก็บข้อมูลในเบราว์เซอร์เครื่องนี้เท่านั้น<br>ภาพถ่ายจาก <a href="https://unsplash.com">Unsplash</a> ภายใต้ Unsplash License ลบชื่อยี่ห้อเดิมบนหน้าปัดออกแล้ว ใช้เป็นภาพประกอบเท่านั้น</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
